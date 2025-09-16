@@ -52,16 +52,17 @@ fi
 #starting the process
 echo ""
 echo "Starting secure wipe of Device: $DEVICE"
-echo "This may take quite a time depending on drive size, just go make and grab a coffee"
+echo "This wont take much time :)"
 echo ""
 
 start_time=$(date)
 echo "Started at: $start_time"
 echo "Performing wipe on $DEVICE"
 
-if nvme sanitize "$DEVICE" --sanact=3 --ause --owpass=2; then
+if wipefs -af "$DEVICE"; then
+    nvme format "$DEVICE" --ses=1;
     sync
-    echo "NVMe sanitization completed"
+    echo "NVMe format completed"
     end_time=$(date)
 
     echo ""
@@ -70,29 +71,4 @@ if nvme sanitize "$DEVICE" --sanact=3 --ause --owpass=2; then
     echo "Wipe Completed successfully"
     echo "$DEVICE has been securely wiped"
     exit 0
-else 
-    echo "sanitization failed :( ,trying way around"
-    if nvme format "$DEVICE" --ses=2; then
-        sync
-        echo "NVMe format completed"
-        end_time=$(date)
-
-        echo ""
-        echo "Started at $start_time"
-        echo "Ended at $end_time"
-        echo "Wipe Completed successfully"
-        echo "$DEVICE has been securely wiped"
-        exit 0
-    else
-        echo ""
-        echo "ERROR: Wipe process failed"
-        exit 1
-    fi
-
 fi
-
-
-
-
-
-
