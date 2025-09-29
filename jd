@@ -1,7 +1,6 @@
 #!/bin/bash
 
 #remember that device may suspend, need to wake manually
-#remember to remove that wipe security measure
 
 #check if device parameter is provided
 if [ "$#" -le 2 ]; then

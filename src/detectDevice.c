@@ -13,12 +13,12 @@ int detect_ata_device(const char* device, ata_device_info_t* info) {
 
     // Execute ATA IDENTIFY DEVICE
     if (ata_identify_device(device, identify_data) != 0) {
-        printf("❌ Failed to identify ATA device\n");
-        printf("💡 Make sure this is a SATA/IDE drive, not USB/NVMe\n");
+        printf("Failed to identify ATA device\n");
+        printf("Make sure this is a SATA/IDE drive, not USB/NVMe\n");
         return -1;
     }
 
-    printf("✅ ATA device detected and responding\n\n");
+    printf("ATA device detected and responding\n\n");
 
     strcpy(info->device_path, device);
 
@@ -90,10 +90,10 @@ int detect_ata_device(const char* device, ata_device_info_t* info) {
     printf("Capacity: %llu sectors (%.2f GB)\n",
            (unsigned long long)info->capacity_sectors,
            (double)info->capacity_bytes / (1000*1000*1000));
-    printf("Security Erase: %s\n", info->supports_security_erase ? "✅ Supported" : "❌ Not Supported");
-    printf("SANITIZE Commands: %s\n", info->supports_sanitize ? "✅ Supported" : "❌ Not Supported");
-    printf("Crypto Erase: %s\n", info->supports_crypto_erase ? "✅ Supported" : "❌ Not Supported");
-    printf("Security State: %s\n", info->security_frozen ? "🔒 FROZEN" : "🔓 Not Frozen");
+    printf("Security Erase: %s\n", info->supports_security_erase ? "Supported" : "Not Supported");
+    printf("SANITIZE Commands: %s\n", info->supports_sanitize ? "Supported" : "Not Supported");
+    printf("Crypto Erase: %s\n", info->supports_crypto_erase ? "Supported" : "Not Supported");
+    printf("Security State: %s\n", info->security_frozen ? "FROZEN" : "Not Frozen");
 
     if (info->security_frozen) {
         printf(" WARNING: Security is FROZEN\n");
