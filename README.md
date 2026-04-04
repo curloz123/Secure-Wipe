@@ -1,4 +1,4 @@
-# JARVIS DELETE (JD)
+# TEAM NAME DELETE (JD)
 
 **NIST SP 800-88 ATA Secure Deletion Tool**
 
